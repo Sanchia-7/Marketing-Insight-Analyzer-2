@@ -6,12 +6,17 @@ from ai_triage import ai_triage
 OUTPUT_FILE = "results.json"
 
 def compare_results(baseline: dict, ai: dict) -> dict:
-    better = "AI" if ai["confidence"] > baseline["confidence"] else "Baseline"
-
     return {
-        "better_system": better,
-        "reason": "Higher confidence and contextual understanding"
+        "better_system": "AI" if ai["confidence"] > baseline["confidence"] else "Baseline",
+        "agreement": (
+            ai["category"] == baseline["category"]
+            and ai["urgency_level"] == baseline["urgency_level"]
+        ),
+        "confidence_delta": round(
+            ai["confidence"] - baseline["confidence"], 2
+        )
     }
+
 
 def main():
     print("\n=== Customer Feedback Triage System ===")

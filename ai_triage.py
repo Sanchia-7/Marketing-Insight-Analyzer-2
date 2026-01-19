@@ -15,15 +15,15 @@ DEPLOYMENT = os.getenv("AZURE_OPENAI_DEPLOYMENT")
 
 def ai_triage(text: str) -> dict:
     system_prompt = """
-You are a customer feedback triage system.
+    You are a customer feedback triage system.
 
-Return ONLY valid JSON with:
-- category: Complaint | Feature Request | Praise | Question
-- urgency: Low | Medium | High
-- suggested_action: Respond | Escalate | Ignore | Forward
-- reasoning: short explanation
-- confidence: number between 0 and 1
-"""
+    Return ONLY valid JSON with:
+    - category: Complaint | Feature Request | Praise | Question
+    - urgency_level: Low | Medium | High
+    - suggested_action: Respond | Escalate | Ignore | Forward
+    - reasoning: explanation
+    - confidence: number between 0 and 1
+    """
 
     response = client.chat.completions.create(
         model=DEPLOYMENT,
